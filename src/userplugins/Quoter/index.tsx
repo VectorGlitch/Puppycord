@@ -6,11 +6,14 @@
 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
+import { Button } from "@components/Button";
+import { FormSwitch } from "@components/FormSwitch";
+import { Text } from "@components/Text";
 import { Devs } from "@utils/constants";
 import { getCurrentChannel } from "@utils/discord";
 import { ModalCloseButton, ModalContent, ModalHeader, ModalProps, ModalRoot, ModalSize, openModal } from "@utils/modal";
 import definePlugin, { OptionType } from "@utils/types";
-import { Button, Menu, Select, Switch, Text, TextInput, UploadHandler, useEffect, UserStore,useState } from "@webpack/common";
+import { Menu, Select, TextInput, UploadHandler, useEffect, UserStore,useState } from "@webpack/common";
 import { Message } from "discord-types/general";
 
 import { QuoteIcon } from "./components";
@@ -230,7 +233,7 @@ function QuoteModal(props: ModalProps) {
     return (
         <ModalRoot {...props} size={ModalSize.MEDIUM}>
             <ModalHeader separator={false}>
-                <Text color="header-primary" variant="heading-lg/semibold" tag="h1" style={{ flexGrow: 1 }}>
+                <Text tag="h1" size="lg" weight="semibold" style={{ flexGrow: 1, color: "var(--header-primary)" }}>
                     Catch Them In 4K.
                 </Text>
                 <ModalCloseButton onClick={props.onClose} />
@@ -245,15 +248,15 @@ function QuoteModal(props: ModalProps) {
                         <br/>
                     </>
                 )}
-                <Switch value={gray} onChange={setGray}>Grayscale</Switch>
+                <FormSwitch title="Grayscale" value={gray} onChange={setGray} />
                 <Select look={1}
                     options={Object.keys(ImageStyle).filter(key => isNaN(parseInt(key, 10))).map(key => ({ label: key.charAt(0).toUpperCase() + key.slice(1),
                         value: ImageStyle[key as keyof typeof ImageStyle] }))}
                     select={v => registerStyleChange(v)} isSelected={v => v == setStyle}
                     serialize={v => v}></Select>
                 <br/>
-                <Button color={Button.Colors.BRAND_NEW} size={Button.Sizes.SMALL} onClick={() => Export()} style={{ display: "inline-block", marginRight: "5px" }}>Export</Button>
-                <Button color={Button.Colors.BRAND_NEW} size={Button.Sizes.SMALL} onClick={() => SendInChat(props.onClose)} style={{ display: "inline-block" }}>Send</Button>
+                <Button variant="primary" size="small" onClick={() => Export()} style={{ display: "inline-block", marginRight: "5px" }}>Export</Button>
+                <Button variant="primary" size="small" onClick={() => SendInChat(props.onClose)} style={{ display: "inline-block" }}>Send</Button>
             </ModalContent>
             <br></br>
         </ModalRoot>

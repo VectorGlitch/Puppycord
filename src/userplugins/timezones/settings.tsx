@@ -18,10 +18,10 @@
 
 import { definePluginSettings } from "@api/Settings";
 import { Link } from "@components/Link";
+import { Text } from "@components/Text";
 import { Margins } from "@utils/margins";
 import { classes } from "@utils/misc";
 import { IPluginOptionComponentProps, OptionType } from "@utils/types";
-import { Text } from "@webpack/common";
 
 import { Snowflake } from "./api";
 
@@ -63,7 +63,7 @@ export default settings;
 
 export function SettingsComponent(): JSX.Element {
     return <>
-        <Text variant="text-md/normal" className={classes(Margins.top16, Margins.bottom20)}>
+        <Text size="md" weight="normal" className={classes(Margins.top16, Margins.bottom20)}>
             This plugin supports setting your own timezone publicly for others to
             display via the <Link href="https://github.com/rushiimachine/timezonedb">TimezoneDB</Link> API.
             You can set a local override for other users if they haven't publicized their own timezone.

@@ -6,7 +6,10 @@
 
 import "../styles.css";
 
+import { Button } from "@components/Button";
+import { Heading } from "@components/Heading";
 import { ErrorBoundary, Link } from "@components/index";
+import { Text } from "@components/Text";
 import { Margins } from "@utils/margins";
 import { classes } from "@utils/misc";
 import {
@@ -18,7 +21,7 @@ import {
     ModalRoot,
     openModal,
 } from "@utils/modal";
-import { Button, Forms, React, SearchableSelect, Text, useEffect, useState } from "@webpack/common";
+import { React, SearchableSelect, useEffect, useState } from "@webpack/common";
 import { SelectOption } from "@webpack/types";
 
 import settings, { TimezoneOverrides } from "../settings";
@@ -87,14 +90,14 @@ function SetTimezoneOverrideModal(props: SetTimezoneOverrideModalProps) {
 
     return <ModalRoot {...props.modalProps}>
         <ModalHeader className="vc-timezones-modal-header">
-            <Forms.FormTitle tag="h2">
+            <Heading tag="h2">
                 Set Timezone Override for User
-            </Forms.FormTitle>
+            </Heading>
             <ModalCloseButton onClick={props.modalProps.onClose} />
         </ModalHeader>
 
         <ModalContent className="vc-timezones-modal-content">
-            <Text variant="text-md/normal">
+            <Text size="md" weight="normal">
                 This override will only be visible locally and to any synchronized clients via Vencord Cloud.
                 <br />
                 <br />
@@ -103,9 +106,9 @@ function SetTimezoneOverrideModal(props: SetTimezoneOverrideModalProps) {
                 authorize the public TimezoneDB API.
             </Text>
 
-            <Forms.FormTitle tag="h3" className={Margins.top16}>
+            <Heading tag="h3" className={Margins.top16}>
                 Set Timezone
-            </Forms.FormTitle>
+            </Heading>
 
             <section className={classes(Margins.bottom8, Margins.top8)}>
                 <SearchableSelect
@@ -121,12 +124,12 @@ function SetTimezoneOverrideModal(props: SetTimezoneOverrideModalProps) {
 
         <ModalFooter className="vc-timezones-modal-footer">
             <Button
-                color={Button.Colors.BRAND}
+                variant="primary"
                 disabled={availableTimezones === undefined}
                 onClick={saveOverride}>
                 Save
             </Button>
-            <Button color={Button.Colors.RED} onClick={props.modalProps.onClose}>
+            <Button variant="dangerPrimary" onClick={props.modalProps.onClose}>
                 Cancel
             </Button>
         </ModalFooter>

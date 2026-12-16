@@ -8,7 +8,7 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { VENCORD_USER_AGENT } from "@shared/vencordUserAgent";
 import { Logger } from "@utils/Logger";
 import { ModalProps, openModal } from "@utils/modal";
-import { OAuth2AuthorizeModal, showToast, Toasts, UserStore } from "@webpack/common";
+import { OAuth2AuthorizeModal, showToast, UserStore } from "@webpack/common";
 
 import { API_URL, getCurrentToken, verifyLogin } from "../api";
 import settings from "../settings";
@@ -57,9 +57,9 @@ function TimezoneDBAuthModal(modalProps: ModalProps): JSX.Element {
                     ...settings.store.tokens,
                 };
 
-                showToast("Successfully connected to TimezoneDB!", Toasts.Type.SUCCESS);
+                showToast({ text: "Successfully connected to TimezoneDB!", variant: "success" });
             } catch (e) {
-                showToast("Failed to authorize TimezoneDB!", Toasts.Type.FAILURE);
+                showToast({ text: "Failed to authorize TimezoneDB!", variant: "critical" });
                 new Logger("Timezones").error("Failed to authorize TimezoneDB", e);
             }
         }}

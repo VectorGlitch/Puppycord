@@ -5,10 +5,13 @@
  */
 
 import { classNameFactory } from "@api/Styles";
+import { Button } from "@components/Button";
 import { Flex } from "@components/Flex";
+import { FormSwitch } from "@components/FormSwitch";
+import { Text } from "@components/Text";
 import { Margins } from "@utils/margins";
 import { ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalProps, ModalRoot, ModalSize, openModal } from "@utils/modal";
-import { Button, DisplayProfileUtils, showToast, Switch, TabBar, Text, TextInput, Toasts, UsernameUtils, useState } from "@webpack/common";
+import { DisplayProfileUtils, showToast, TabBar, TextInput, UsernameUtils, useState } from "@webpack/common";
 import { User } from "discord-types/general";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -48,21 +51,19 @@ function SettingsRow(props: SettingsRowProps) {
                 placeholder={placeholder}
                 autoFocus
             />
-            <Switch
+            <FormSwitch
+                title={`Disable server specific ${namePlural}`}
                 value={hasFlag(flags, flagDisable)}
                 onChange={v => setOverride(o => ({ ...o, flags: toggleFlag(v, flagDisable) }))}
-                note={`Will use the user's global ${name} (or your EditUser configured ${name}) over server specific ${namePlural}`}
-            >
-                Disable server specific {namePlural}
-            </Switch>
-            <Switch
+                description={`Will use the user's global ${name} (or your EditUser configured ${name}) over server specific ${namePlural}`}
+            />
+            <FormSwitch
+                title={`Prefer server specific ${namePlural}`}
                 value={hasFlag(flags, flagPrefer)}
                 onChange={v => setOverride(o => ({ ...o, flags: toggleFlag(v, flagPrefer) }))}
-                note={`Will use server specific ${namePlural} over the EditUser configured ${name}`}
+                description={`Will use server specific ${namePlural} over the EditUser configured ${name}`}
                 hideBorder
-            >
-                Prefer server specific {namePlural}
-            </Switch>
+            />
         </>
     );
 }
@@ -131,7 +132,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: ModalProps; }
     return (
         <ModalRoot {...modalProps} size={ModalSize.MEDIUM}>
             <ModalHeader>
-                <Text variant="heading-lg/semibold" style={{ flexGrow: 1 }}>Edit User {user.username}</Text>
+                <Text tag="h1" size="lg" weight="semibold" style={{ flexGrow: 1 }}>Edit User {user.username}</Text>
                 <ModalCloseButton onClick={modalProps.onClose} />
             </ModalHeader>
 
@@ -144,7 +145,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: ModalProps; }
             <ModalFooter>
                 <Flex>
                     <Button
-                        color={Button.Colors.RED}
+                        variant="dangerPrimary"
                         onClick={() => setOverride({ ...emptyOverride })}
                     >
                         Reset All
@@ -154,7 +155,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: ModalProps; }
                             const s = settings.store.users ??= {};
                             s[user.id] = override;
                             modalProps.onClose();
-                            showToast("Saved! Switch chats for changes to apply everywhere", Toasts.Type.SUCCESS, { position: Toasts.Position.BOTTOM });
+                            showToast({ text: "Saved! Switch chats for changes to apply everywhere", variant: "success", position: "bottom" });
                         }}
                     >
                         Save
